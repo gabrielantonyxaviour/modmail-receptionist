@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "kind": "hackathon-execution",
+  "hackathon": "Reddit Mod Tools and Migrated Apps Hackathon",
+  "idea": "Modmail Receptionist",
+  "slug": "reddit-mod-tools-and-migrated-apps-hackathon",
+  "runId": "2026-05-21T00-46-19Z",
+  "runDir": "/Users/gabrielantonyxaviour/Documents/hackathons/reddit-mod-tools-and-migrated-apps-hackathon/execution/2026-05-21T00-46-19Z-modmail-receptionist",
+  "status": "auth-blocked",
+  "agent": "gpt-5.5-builder",
+  "modelPolicy": "execution-code-builds-must-use-gpt-5.5-or-claude-opus-4.7-not-kimi",
+  "output": "/Users/gabrielantonyxaviour/Documents/hackathons/reddit-mod-tools-and-migrated-apps-hackathon/execution/2026-05-21T00-46-19Z-modmail-receptionist/outputs/readiness-report.md"
+}

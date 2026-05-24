@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "modmailrx",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "index.html",
+        "height": "tall"
+      }
+    }
+  },
+  "server": {
+    "entry": "dist/server/devvit.js"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "scope": "moderator"
+    }
+  },
+  "triggers": {
+    "onModMail": "/internal/triggers/modmail"
+  },
+  "scheduler": {
+    "tasks": {
+      "sla-reminder": {
+        "endpoint": "/internal/scheduler/sla-reminder"
+      }
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Open Modmail Receptionist",
+        "description": "Triage modmail appeals from one structured desk.",
+        "forUserType": "moderator",
+        "location": ["subreddit"],
+        "endpoint": "/internal/menu/open-receptionist"
+      }
+    ]
+  }
+}

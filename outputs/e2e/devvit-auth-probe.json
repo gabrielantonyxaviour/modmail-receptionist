@@ -1,0 +1,6 @@
+{
+  "command": "npx --no-install devvit whoami",
+  "exitCode": 2,
+  "status": "not-logged-in",
+  "output": "(node:86581) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n \u001b[31m›\u001b[39m   Error: Not currently logged in. Try `devvit login` first"
+}
