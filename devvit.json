@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "modmailrx",
+  "name": "modmaildesk",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
@@ -11,13 +11,26 @@
     }
   },
   "server": {
-    "entry": "dist/server/devvit.js"
+    "entry": "devvit.js"
   },
   "permissions": {
     "redis": true,
     "reddit": {
       "enable": true,
       "scope": "moderator"
+    },
+    "http": {
+      "domains": ["api.openai.com"]
+    }
+  },
+  "settings": {
+    "global": {
+      "openaiApiKey": {
+        "type": "string",
+        "label": "OpenAI API key (enables AI draft suggestions)",
+        "helpText": "Used server-side to generate moderator reply drafts. Leave blank to use template-only mode.",
+        "isSecret": true
+      }
     }
   },
   "triggers": {
@@ -33,6 +46,13 @@
   "menu": {
     "items": [
       {
+        "label": "Create Modmail Receptionist desk",
+        "description": "Create the interactive triage desk post for this subreddit.",
+        "forUserType": "moderator",
+        "location": ["subreddit"],
+        "endpoint": "/internal/menu/create-post"
+      },
+      {
         "label": "Open Modmail Receptionist",
         "description": "Triage modmail appeals from one structured desk.",
         "forUserType": "moderator",
@@ -40,5 +60,11 @@
         "endpoint": "/internal/menu/open-receptionist"
       }
     ]
+  },
+  "dev": {
+    "subreddit": "modmaildesk_dev"
+  },
+  "scripts": {
+    "build": "npm run build"
   }
 }

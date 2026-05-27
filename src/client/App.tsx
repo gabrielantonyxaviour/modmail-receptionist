@@ -6,6 +6,7 @@ import {
   Send,
   ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import Pipeline from "./Pipeline";
@@ -38,8 +39,12 @@ export default function App() {
   const [state, setState] = useState<ReceptionState>();
   const [activeTicketId, setActiveTicketId] = useState<string>();
   const [draft, setDraft] = useState("");
+  const [draftSource, setDraftSource] = useState<"manual" | "ai" | "template">(
+    "manual",
+  );
   const [message, setMessage] = useState("Loading reception desk...");
   const [busy, setBusy] = useState(false);
+  const [aiLoading, setAiLoading] = useState(false);
 
   const activeTicket = useMemo(
     () =>
@@ -139,6 +144,31 @@ export default function App() {
       );
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function requestAiDraft() {
+    if (!activeTicket) return;
+    setAiLoading(true);
+    try {
+      const result = await jsonFetch<{
+        draft: string;
+        source: "ai" | "template";
+      }>(`/api/reception/ticket/${activeTicket.id}/ai-draft`, {
+        method: "POST",
+        body: "{}",
+      });
+      setDraft(result.draft);
+      setDraftSource(result.source);
+      setMessage(
+        result.source === "ai"
+          ? "AI draft generated — review and edit before sending."
+          : "Template draft loaded (AI unavailable).",
+      );
+    } catch (error) {
+      setMessage(`AI draft failed: ${String(error)}`);
+    } finally {
+      setAiLoading(false);
     }
   }
 
@@ -255,16 +285,36 @@ export default function App() {
               </div>
 
               <label className="draft-box">
-                <span>Response draft</span>
+                <div className="draft-header">
+                  <span>Response draft</span>
+                  {draftSource !== "manual" && (
+                    <span className="draft-source-badge">
+                      {draftSource === "ai" ? "✦ AI draft" : "⚙ Template"}
+                    </span>
+                  )}
+                </div>
                 <textarea
                   value={draft}
-                  onChange={(event) => setDraft(event.target.value)}
+                  onChange={(event) => {
+                    setDraft(event.target.value);
+                    setDraftSource("manual");
+                  }}
                   readOnly={isResolved}
                   rows={7}
                 />
               </label>
 
               <div className="actions">
+                <button
+                  className="ghost-btn ai-draft-btn"
+                  onClick={requestAiDraft}
+                  disabled={busy || aiLoading || isResolved}
+                  title="Generate a suggested reply using AI"
+                  type="button"
+                >
+                  <Sparkles size={16} />
+                  {aiLoading ? "Generating..." : "AI Draft"}
+                </button>
                 <button
                   className="ghost-btn"
                   onClick={saveDraft}
